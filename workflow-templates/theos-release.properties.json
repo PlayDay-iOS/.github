@@ -1,0 +1,6 @@
+{
+  "name": "Theos Release",
+  "description": "Build a .deb package and create a GitHub release from the version in control",
+  "iconName": "octicon rocket",
+  "categories": ["Continuous integration"]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Theos Build",
+  "description": "Build a .deb package using Theos inside a container",
+  "iconName": "octicon package",
+  "categories": ["Continuous integration"]
+}
