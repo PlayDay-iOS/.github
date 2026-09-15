@@ -13,8 +13,6 @@ Open-source tweaks and tools for legacy iOS devices.
 
 ## APT source
 
-```
-https://playday-ios.github.io/repo/stable/
-```
+Check here: https://playday-ios.github.io/repo/
 
 Compatible with Cydia, Zebra, and Sileo.
