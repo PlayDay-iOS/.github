@@ -1,0 +1,70 @@
+name: Bug report
+description: A package is installed but doesn't work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, check the repository's README for known issues and limitations.
+
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      placeholder: iPhone 4s, iPod touch 5, iPad 2, ...
+    validations:
+      required: true
+
+  - type: input
+    id: ios
+    attributes:
+      label: iOS version
+      placeholder: "9.3.5"
+    validations:
+      required: true
+
+  - type: input
+    id: jailbreak
+    attributes:
+      label: Jailbreak
+      description: Name and version, and whether it's untethered or re-run after each boot.
+      placeholder: Phoenix 6, p0laris 1.0.1, Pangu8 1.2.1, ...
+    validations:
+      required: true
+
+  - type: input
+    id: package-version
+    attributes:
+      label: Package version
+      description: Output of `dpkg -l | grep <package>`, or the version shown in your package manager.
+    validations:
+      required: true
+
+  - type: input
+    id: substrate
+    attributes:
+      label: Substrate version
+      description: For tweaks. Output of `dpkg -l | grep mobilesubstrate`.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happens
+      description: What you expected, what happened instead, and how to reproduce it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Syslog output or crash logs, if you have them.
+      render: shell
+
+  - type: checkboxes
+    id: readme
+    attributes:
+      label: Checks
+      options:
+        - label: I read the repository's README.
+          required: true
