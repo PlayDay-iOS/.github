@@ -15,7 +15,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -41,7 +41,9 @@ jobs:
           fi
 
       - name: Build container image
-        run: docker build -t $default-branch-build -f Containerfile .
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: docker build --secret id=github_token,env=GITHUB_TOKEN -t $default-branch-build -f Containerfile .
 
       - name: Build .deb package
         run: docker run --rm -v "$PWD:/build:Z" $default-branch-build
